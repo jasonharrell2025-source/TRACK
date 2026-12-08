@@ -1,14 +1,17 @@
-# Track – scooter tracking, pay-per-minute rides, and an endless-runner mini-game
+# TRACK Scooters
 
-Open `index.html` in a browser (or `npx http-server .`). No build step, no dependencies.
+Campus scooter sharing for 7,000+ riders. Built and run by **Backbone**, the developer team (Frontend, Backend + DevOps, QA, shared on-call).
 
-- **Map**: live city map with scooters (green = free, red = in use, yellow = yours). Tap one to unlock.
-- **Billing**: $0.35 per started minute, charged at unlock and at each new minute; the ride locks automatically if the balance runs out.
-- **Ride**: Subway-Surfers-style runner – ←/→ change lane, ↑ jump (or swipe). 25 coins = 1 free minute.
-- **Wallet / History**: save a card (Luhn-checked, only last 4 digits kept), add funds, view past rides.
+- `CLAUDE.md` — team rules, workspaces, branching, definition of done
+- `.claude/agents/` — the four agents: `frontend`, `backend`, `qa`, `oncall`
+- `frontend/` — the rider + admin app (Preact + htm, no build step), demo-mode mock API
+- `backend/` — API server, database, auth, business logic (Node 22)
+- `docs/api-spec.md` — the contract between Frontend and Backend
+- `docs/runbooks/` — on-call runbooks; `team/on-call.md` — rotation
+- `qa/` — test cases, regression and pre-release checklists, bug reports, load tests
+- `infra/` — hosting, deploys, backups, monitoring
+- `team/status.json` — status feed for the owner's dashboard (`scripts/sync-dashboard.sh`)
 
-Test tip: `index.html?speed=30` makes ride time run 30× faster.
+Run the frontend locally: `cd frontend && python3 -m http.server 8000`. Run backend tests: `cd backend && npm test`. Pre-PR check: `scripts/check.sh`.
 
-## Demo limits
-Payments and scooter positions are simulated and stored in `localStorage`. For real use, charge
-through a processor (e.g. Stripe) from a server, and read scooter GPS from your IoT backend.
+The original 2025 prototype is archived in `archive/prototype-2025/`.
