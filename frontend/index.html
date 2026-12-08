@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1" />
+  <title>TRACK Scooters Demo</title>
+  <meta name="description" content="TRACK campus scooter rentals demo. $1 to unlock, $0.35 per minute, all-in." />
+  <meta name="theme-color" content="#5B3DF5" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="TRACK" />
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <link rel="stylesheet" href="src/styles.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "preact": "https://unpkg.com/preact@10.24.3/dist/preact.module.js",
+      "preact/hooks": "https://unpkg.com/preact@10.24.3/hooks/dist/hooks.module.js",
+      "htm": "https://unpkg.com/htm@3.1.1/dist/htm.module.js",
+      "htm/preact": "https://unpkg.com/htm@3.1.1/preact/index.module.js",
+      "@preact/signals-core": "https://unpkg.com/@preact/signals-core@1.8.0/dist/signals-core.module.js",
+      "@preact/signals": "https://unpkg.com/@preact/signals@1.3.0/dist/signals.module.js"
+    }
+  }
+  </script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script>window.TRACK_TILES = 'tiles/{z}/{x}/{y}.png'; window.TRACK_TILES_MAX_ZOOM = 17;</script>
+  <script src="mock-api.js"></script>
+</head>
+<body>
+  <div id="app">
+    <div class="boot"><div class="boot-logo">T</div><div class="boot-text">TRACK</div></div>
+  </div>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

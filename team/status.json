@@ -1,0 +1,49 @@
+{
+  "team": "Backbone",
+  "updated_at": "2026-12-08T18:30:00Z",
+  "sprint": "Sprint 0 — foundations (Dec 8 – Dec 19, 2026)",
+  "headline": "Team stood up. Frontend workspace imported from the demo, API spec v1.0.0 published, QA checklists and load test in place. Real backend and hosting are the next milestone.",
+  "next_milestone": "Backend v1.0 serving the full spec on staging, with nightly backups and monitoring, by Dec 19.",
+  "roles": {
+    "frontend": { "name": "Frontend", "status": "ready", "current": "Wire src/api.js to a real API base URL behind a flag; keep demo mode working", "blockers": "", "workspace": "frontend/", "branch": "frontend/api-base-flag" },
+    "backend":  { "name": "Backend + DevOps", "status": "working", "current": "Implement Auth and Rides endpoints from docs/api-spec.md v1.0.0 with tests", "blockers": "Hosting provider not chosen yet (owner decision)", "workspace": "backend/, infra/, docs/api-spec.md", "branch": "backend/auth-rides" },
+    "qa":       { "name": "QA", "status": "ready", "current": "Test cases written for auth, verification, rides, wallet, admin; load test script ready", "blockers": "No staging URL to run the load test against", "workspace": "qa/", "branch": "qa/test-cases-v1" },
+    "oncall":   { "name": "On-call (this week)", "status": "backend", "current": "Week of Dec 7: Backend holds the pager. No alerts yet because nothing is hosted.", "blockers": "", "workspace": "docs/runbooks/", "branch": "" }
+  },
+  "tasks": [
+    { "id": "T-001", "title": "Import demo app into frontend/ workspace", "owner": "frontend", "status": "done", "priority": "P1", "due": "2026-12-08" },
+    { "id": "T-002", "title": "Publish API spec v1.0.0 from the demo mock API", "owner": "backend", "status": "done", "priority": "P1", "due": "2026-12-08" },
+    { "id": "T-003", "title": "Write test cases for auth, verification, rides, wallet, admin", "owner": "qa", "status": "done", "priority": "P1", "due": "2026-12-08" },
+    { "id": "T-004", "title": "Regression + pre-release checklists and load-test script", "owner": "qa", "status": "done", "priority": "P1", "due": "2026-12-08" },
+    { "id": "T-005", "title": "On-call rotation and app-down runbook", "owner": "backend", "status": "done", "priority": "P1", "due": "2026-12-08" },
+    { "id": "T-006", "title": "Backend: Auth endpoints (/auth/signup, /auth/login, /me) + tests", "owner": "backend", "status": "in_progress", "priority": "P0", "due": "2026-12-12" },
+    { "id": "T-007", "title": "Backend: Rides endpoints with pricing, zone and schedule rules + tests", "owner": "backend", "status": "todo", "priority": "P0", "due": "2026-12-16" },
+    { "id": "T-008", "title": "Backend: Wallet, verification and admin endpoints", "owner": "backend", "status": "todo", "priority": "P1", "due": "2026-12-19" },
+    { "id": "T-009", "title": "Backend: database schema + migrations (Postgres), indexes for 7k riders", "owner": "backend", "status": "todo", "priority": "P0", "due": "2026-12-12" },
+    { "id": "T-010", "title": "DevOps: pick host, deploy staging, nightly backup job, uptime + error alerts", "owner": "backend", "status": "blocked", "priority": "P0", "due": "2026-12-15" },
+    { "id": "T-011", "title": "Frontend: TRACK_API_BASE flag so the app can talk to staging; demo mode untouched", "owner": "frontend", "status": "todo", "priority": "P1", "due": "2026-12-11" },
+    { "id": "T-012", "title": "Frontend: offline banner and per-error-code messages on every screen", "owner": "frontend", "status": "todo", "priority": "P2", "due": "2026-12-18" },
+    { "id": "T-013", "title": "Frontend: 360px width pass, tap targets ≥ 44px", "owner": "frontend", "status": "todo", "priority": "P2", "due": "2026-12-18" },
+    { "id": "T-014", "title": "QA: run regression checklist on demo mode and log baseline", "owner": "qa", "status": "todo", "priority": "P1", "due": "2026-12-10" },
+    { "id": "T-015", "title": "QA: load test against staging (700 sessions, 5 min) and record result", "owner": "qa", "status": "blocked", "priority": "P1", "due": "2026-12-17" },
+    { "id": "T-016", "title": "Spec v1.1: rate limits, pagination, idempotency keys, /health", "owner": "backend", "status": "todo", "priority": "P1", "due": "2026-12-19" },
+    { "id": "T-017", "title": "Owner: choose hosting provider and payments provider", "owner": "owner", "status": "todo", "priority": "P0", "due": "2026-12-10" }
+  ],
+  "bugs": [],
+  "releases": [
+    { "id": "R-0", "name": "Demo (current public artifact)", "status": "live", "date": "2026-12-08", "qa_signoff": false, "notes": "Pre-Backbone demo, mock API only. Baseline for regression." },
+    { "id": "R-1", "name": "v1.0 — real backend on staging", "status": "planned", "date": "2026-12-19", "qa_signoff": false, "notes": "Blocked on hosting choice (T-017)." }
+  ],
+  "incidents": [],
+  "health": {
+    "environment": "demo only (no hosted backend yet)",
+    "uptime_30d_pct": null,
+    "monitoring": "not set up",
+    "backups": "not set up",
+    "last_restore_test": null,
+    "load_test": "not run",
+    "spec_version": "1.0.0",
+    "open_p0_bugs": 0,
+    "open_p1_bugs": 0
+  }
+}
