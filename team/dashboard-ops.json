@@ -4,9 +4,9 @@
   "path": "data/team/summary/current",
   "data": {
    "team": "Backbone",
-   "updated_at": "2026-12-08T18:30:00Z",
+   "updated_at": "2026-12-08T20:50:00Z",
    "sprint": "Sprint 0 — foundations (Dec 8 – Dec 19, 2026)",
-   "headline": "Team stood up. Frontend workspace imported from the demo, API spec v1.0.0 published, QA checklists and load test in place. Real backend and hosting are the next milestone.",
+   "headline": "Team stood up and the code is on GitHub (jasonharrell2025-source/TRACK, branch backbone/setup). Frontend imported from the demo, API spec v1.0.0 published, QA checklists and load test in place. Real backend and hosting are the next milestone.",
    "next_milestone": "Backend v1.0 serving the full spec on staging, with nightly backups and monitoring, by Dec 19."
   }
  },
@@ -264,6 +264,18 @@
    "status": "todo",
    "priority": "P0",
    "due": "2026-12-10"
+  }
+ },
+ {
+  "op": "set",
+  "path": "data/team/tasks/T-018",
+  "data": {
+   "id": "T-018",
+   "title": "Owner: merge branch backbone/setup into main so the team works from it",
+   "owner": "owner",
+   "status": "todo",
+   "priority": "P0",
+   "due": "2026-12-09"
   }
  },
  {
